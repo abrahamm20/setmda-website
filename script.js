@@ -3,6 +3,24 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Fill in every number from numbers.js (edit numbers there, not here)
+  var NUM = window.SET_NUMBERS || {};
+  if (NUM.homes != null) NUM.nextHome = NUM.homes + 1;
+  document.querySelectorAll('[data-n]').forEach(function (el) {
+    var v = NUM[el.getAttribute('data-n')];
+    if (v == null) return;
+    if (el.hasAttribute('data-count')) el.setAttribute('data-count', v);
+    el.textContent = (el.getAttribute('data-prefix') || '') + v + (el.getAttribute('data-suffix') || '');
+  });
+  var grid = document.querySelector('.homes-grid');
+  if (grid && NUM.homes != null) {
+    var html = '';
+    for (var g = 0; g < NUM.homes; g++) html += '<i style="--d:' + (g * 40) + 'ms"></i>';
+    grid.innerHTML = html + '<i class="next"></i>';
+  }
+  var HOMES = NUM.homes != null ? NUM.homes : 61;
+
+
   // Language
   var titles = { en: 'SET MDA', es: 'SET MDA' };
   function setLang(l) {
@@ -203,7 +221,7 @@
     n.addEventListener('mouseenter', pick);
   });
 
-  // 61 homes fill in one by one
+  // Homes fill in one by one
   var hcard = document.getElementById('homes-card');
   if (hcard && 'IntersectionObserver' in window && !reduce && hcard.getBoundingClientRect().top > window.innerHeight) {
     hcard.classList.add('arm');
@@ -213,7 +231,7 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         hcard.classList.remove('arm'); hcard.classList.add('go');
-        if (hc) { var n = 0; var iv = setInterval(function () { n++; hc.textContent = n; if (n >= 61) clearInterval(iv); }, 40); }
+        if (hc) { var n = 0; var iv = setInterval(function () { n++; hc.textContent = n; if (n >= HOMES) clearInterval(iv); }, 40); }
         obs.disconnect();
       });
     }, { threshold: 0.35 }).observe(hcard);
