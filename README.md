@@ -15,6 +15,13 @@ The site updates in English and Spanish within about a minute.
 The one-page PDF (`SET-MDA-one-pager.pdf`) is a separate file. It does not
 update from numbers.js.
 
+## Founders (permanent)
+
+Moi Mizrachi and Abraham Mizrachi founded SET MDA in 2025. The
+**Founders** row on the Team section is permanent: do not remove or change
+it. When officers change, update only the **Current team** cards below it
+in `index.html`.
+
 ## Changing other text
 
 Text is in `index.html`. Each sentence appears twice, in English
