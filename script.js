@@ -203,7 +203,7 @@
     n.addEventListener('mouseenter', pick);
   });
 
-  // 41 homes fill in one by one
+  // 61 homes fill in one by one
   var hcard = document.getElementById('homes-card');
   if (hcard && 'IntersectionObserver' in window && !reduce && hcard.getBoundingClientRect().top > window.innerHeight) {
     hcard.classList.add('arm');
@@ -213,7 +213,7 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         hcard.classList.remove('arm'); hcard.classList.add('go');
-        if (hc) { var n = 0; var iv = setInterval(function () { n++; hc.textContent = n; if (n >= 41) clearInterval(iv); }, 40); }
+        if (hc) { var n = 0; var iv = setInterval(function () { n++; hc.textContent = n; if (n >= 61) clearInterval(iv); }, 40); }
         obs.disconnect();
       });
     }, { threshold: 0.35 }).observe(hcard);
